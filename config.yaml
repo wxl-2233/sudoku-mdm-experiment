@@ -1,0 +1,46 @@
+# 实验统一配置文件
+seed: 42            # 全局随机种子
+grid_size: 9
+
+# 线索密度分组（仅表示初始给定数字数量，不等同于标准难度等级）
+# 注：low 组原目标 22；实测随机底盘 + 唯一解约束下贪心挖空
+# 稳定停在 23-24（16 个底盘 0 次到达 22），故 low 组定为 24。
+givens_groups:
+  high: 35
+  mid: 28
+  low: 24
+
+# 调试集规模（阶段二）：每组生成题数
+debug_dataset:
+  seed: 42
+  per_group: 4          # high/mid 各 4 道
+  per_group_low: 2      # low 线索少、生成慢，先少生成一些
+  max_board_attempts: 20   # 每道题最多尝试的底盘数
+  max_dig_attempts: 800    # 每个底盘最多挖空尝试次数（low 组平台期约 2-4s）
+
+# 冒烟测试集（阶段四）：每组 10 道，独立种子，不与调试集重叠
+smoke_dataset:
+  seed: 4242
+  per_group: 10
+  max_board_attempts: 20
+  max_dig_attempts: 800
+
+# 正式测试集（阶段五）：每组 30 道，独立种子，精确 givens 数量
+formal_dataset:
+  seed: 20261225
+  per_group: 30
+  exact_givens: true      # 只接受 n_givens_actual 精确等于目标的题目
+  max_board_attempts: 200   # 外层总尝试上限（含精确性筛选）
+  max_dig_attempts: 800
+
+# 生成器性能上限保护
+generator:
+  max_board_attempts: 20
+  max_dig_attempts: 200
+
+# 推理参数
+decode:
+  k_values: [1, 2, 4, 8]  # 每轮提交数量
+  max_rounds: 200        # 单题解码轮数上限（防无限循环）
+  seed: 42               # M1 随机策略的固定种子
+device: cpu               # 本机无 NVIDIA GPU

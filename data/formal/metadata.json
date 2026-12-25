@@ -1,0 +1,24 @@
+{
+  "dataset": "formal",
+  "seed": 20261225,
+  "device_note": "CPU 环境",
+  "total_puzzles": 90,
+  "total_elapsed_sec": 35.816,
+  "groups": {
+    "high": {
+      "count": 30,
+      "unique_count": 30,
+      "avg_givens": 35.0
+    },
+    "mid": {
+      "count": 30,
+      "unique_count": 30,
+      "avg_givens": 28.0
+    },
+    "low": {
+      "count": 30,
+      "unique_count": 30,
+      "avg_givens": 24.0
+    }
+  }
+}

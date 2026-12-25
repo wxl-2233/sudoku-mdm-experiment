@@ -1,0 +1,24 @@
+{
+  "dataset": "smoke",
+  "seed": 4242,
+  "device_note": "CPU 环境",
+  "total_puzzles": 30,
+  "total_elapsed_sec": 23.393,
+  "groups": {
+    "high": {
+      "count": 10,
+      "unique_count": 10,
+      "avg_givens": 35.0
+    },
+    "mid": {
+      "count": 10,
+      "unique_count": 10,
+      "avg_givens": 28.0
+    },
+    "low": {
+      "count": 10,
+      "unique_count": 10,
+      "avg_givens": 24.6
+    }
+  }
+}

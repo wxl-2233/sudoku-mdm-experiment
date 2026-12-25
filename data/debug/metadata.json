@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "device_note": "CPU 环境",
+  "total_puzzles": 10,
+  "total_elapsed_sec": 2.339,
+  "groups": {
+    "high": {
+      "count": 4,
+      "unique_count": 4,
+      "avg_givens": 35.0
+    },
+    "mid": {
+      "count": 4,
+      "unique_count": 4,
+      "avg_givens": 28.0
+    },
+    "low": {
+      "count": 2,
+      "unique_count": 2,
+      "avg_givens": 24.0
+    }
+  }
+}
